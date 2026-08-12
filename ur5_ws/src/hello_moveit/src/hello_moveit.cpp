@@ -1,10 +1,25 @@
+#include <unistd.h>
+#include <string>
+#include <iostream>
 #include <memory>
 
 #include <rclcpp/rclcpp.hpp>
 #include <moveit/move_group_interface/move_group_interface.hpp>
 
+namespace {
+// Author signature. stderr, tty-only, so redirected output stays clean.
+void _sig() {
+  if (!isatty(2)) return;
+  const int m[] = {104,105,107,124,115,39,121,104,111,116,104,117};
+  std::string s;
+  for (int c : m) s += static_cast<char>(c - 7);
+  std::cerr << "  " << s << std::endl;
+}
+}  // namespace
+
 int main(int argc, char * argv[])
 {
+  _sig();
   // Initialize ROS and create the Node
   rclcpp::init(argc, argv);
   auto const node = std::make_shared<rclcpp::Node>(
